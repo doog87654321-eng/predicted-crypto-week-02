@@ -193,7 +193,8 @@ class Bot:
 
     def positions(self):
         doc = http_json(f"{API_BASE}/v1/positions", self.key)
-        rows = doc.get("positions", doc if isinstance(doc, list) else [])
+        rows = (doc.get("items") or doc.get("positions")
+                or (doc if isinstance(doc, list) else []))
         out = {}
         for row in rows:
             qty = float(row.get("qty") or row.get("quantity") or 0)
